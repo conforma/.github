@@ -56,6 +56,21 @@
       "groupName": "go modules"
     },
     {
+      // Fullsend owns these workflows. Its renderer pins the reusable-workflow
+      // refs and the runner labels, and `fullsend repos install` reverts any
+      // drift byte-for-byte. A Renovate bump inside them therefore produces a
+      // permanent install/revert loop (see KFLUXDP-1490), including the
+      // ubuntu-24.04 -> 26.04 runner bump of 2026-12-07.
+      "description": "Leave fullsend-managed workflows to fullsend",
+      "matchFileNames": [
+        ".github/workflows/fullsend.yaml",
+        ".github/workflows/fullsend-fork-pr.yaml",
+        ".github/workflows/prioritize.yml",
+        ".github/workflows/fullsend-poll-jira.yml"
+      ],
+      "enabled": false
+    },
+    {
       // GitHub Actions: Group workflow updates
       "description": "Group GitHub Actions workflow updates",
       "matchManagers": [ "github-actions" ],
